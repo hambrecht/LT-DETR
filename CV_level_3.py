@@ -79,7 +79,6 @@ def main():
                     "ema_warmup_steps": steps // 10,
                 },
             )
-            # Critical: close the run so next loop iteration starts a new one.
             wandb.finish()
 
 if __name__ == "__main__":
