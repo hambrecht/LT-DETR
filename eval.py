@@ -7,7 +7,7 @@ import torch
 import lightly_train
 from tqdm import tqdm
 from supervision.metrics import MeanAveragePrecision
-CHECKPOINT_DIR = "experiments/LTDETR_level_2"
+CHECKPOINT_DIR = "experiments/LTDETR_level_1_72k_1e-6_backbone"
 data_yaml_path = "/home/higo522/moose_deer/5_Fold_CV/test_data.yaml"
 
 TEST_FOLDS = [
@@ -88,7 +88,7 @@ for test_fold in TEST_FOLDS:
         csv_rows.append([test_fold["name"], model_name, "D", f"{precision_d:.4f}", f"{recall_d:.4f}", f"{F1_d:.4f}", f"{map_result.ap_per_class[1,0]:.3f}", f"{map_result.ap_per_class[1].mean():.3f}"])
         csv_rows.append([test_fold["name"], model_name, "A", f"{(precision_m + precision_d) / 2:.4f}", f"{(recall_m + recall_d) / 2:.4f}", f"{macro_f1:.4f}", f"{map_result.ap_per_class[:,0].mean():.3f}", f"{map_result.ap_per_class.mean():.3f}"])
 
-csv_path = "results.csv"
+csv_path = "results_LTDETR_level_1_72k_1e-6_backbone.csv"
 with open(csv_path, "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["Test Fold", "Val Model", "Class", "Precision", "Recall", "F1", "mAP50", "mAP50:95"])
