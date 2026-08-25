@@ -14,6 +14,9 @@ module load StdEnv/2023 python/3.11 opencv gcc arrow/25.0.0
 
 source ~/scratch/LT-DETR/venv/bin/activate
 
+sleep $((SLURM_ARRAY_TASK_ID * 10))
+export WANDB__SERVICE_WAIT=300
+
 # Narval compute nodes have no internet access:
 # wandb must run offline (sync from the login node afterwards)
 export WANDB_MODE=offline
