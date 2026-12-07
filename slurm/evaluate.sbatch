@@ -20,5 +20,4 @@ export LTDETR_DATA_ROOT=${LTDETR_DATA_ROOT:-$PWD/data/5_Fold_CV}
 mkdir -p logs
 
 python scripts/evaluate.py --config "$CONFIG"
-python scripts/conf_sweep.py --config "$CONFIG"
 python scripts/size_eval.py --config "$CONFIG"

@@ -17,8 +17,8 @@ imagery from southern Manitoba, Canada. It contains:
 * the **cross-survey evaluation protocol**: 5 survey-date test folds × 4 inner
   cross-validation splits = 20 models per configuration;
 * the **pretraining ablation** (configurations A, B and C; C is the main LT-DETR model);
-* evaluation (precision, recall, F1, mAP50, mAP50:95), the confidence-threshold sweep,
-  object-size evaluation, summary tables and paired t-tests;
+* evaluation (precision, recall, F1, mAP50, mAP50:95), object-size evaluation,
+  summary tables and paired t-tests;
 * a notebook that explains the code: [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb).
 
 The YOLOv11 baseline from the paper was trained with
@@ -38,8 +38,6 @@ The YOLOv11 baseline from the paper was trained with
 │   ├── verify_dataset.py    check the layout
 │   ├── train.py             train one configuration (one split or all 20)
 │   ├── evaluate.py          metrics of all runs on their test folds  -> results/<config>.csv
-│   ├── conf_sweep.py        P/R/F1 over confidence thresholds
-│   ├── plot_conf_sweep.py   plot the sweep and report the best-F1 threshold
 │   ├── size_eval.py         metrics per COCO object-size category
 │   ├── summarize.py         mean ± std tables (paper Tables 7–10)
 │   ├── ttest.py             paired t-tests between two configurations
@@ -150,9 +148,6 @@ python scripts/evaluate.py --config C                  # -> results/config_C.csv
 python scripts/summarize.py results/config_C.csv       # Table 7: mean ± std over the 20 runs
 python scripts/summarize.py results/config_C.csv --counts      # Table 9: GT / TP / TP+FP per fold
 
-python scripts/conf_sweep.py --config C                # P/R/F1 for thresholds 0.05–0.95
-python scripts/plot_conf_sweep.py results/conf_sweep_config_C.csv
-
 python scripts/size_eval.py --config C                 # Table 8: small / medium / large objects
 python scripts/summarize.py results/size_config_C.csv --metric mAP50
 
@@ -161,8 +156,9 @@ python scripts/ttest.py results/config_B.csv results/config_C.csv     # paired t
 ```
 
 A prediction is a true positive if it has the correct class and IoU ≥ 0.5 with a ground-truth
-box. Precision, recall and F1 use a confidence threshold of 0.65 (the best-F1 threshold for
-LT-DETR). mAP50 and mAP50:95 are computed over all predictions. "All" is the mean of the
+box. Precision, recall and F1 use a confidence threshold of 0.65. In the paper this threshold
+(like the hyperparameters) was tuned on Fold 3 and then kept fixed for the evaluation of all
+test folds; it is not re-tuned on the test data. mAP50 and mAP50:95 are computed over all predictions. "All" is the mean of the
 moose and deer values. Predictions are cached in each run folder (`test_predictions.pkl`), so
 the evaluation scripts only run inference once.
 

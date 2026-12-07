@@ -58,8 +58,7 @@ def predict(model, ds: sv.DetectionDataset, desc: str = "") -> tuple[list[str], 
 def cached_predictions(run_dir: str | os.PathLike, root: str | os.PathLike, test_fold: str, use_cache: bool = True):
     """Predictions of a run's best checkpoint on its test fold, cached on disk.
 
-    Evaluation, the confidence sweep and the object-size evaluation all need the
-    same predictions. They are stored in <run_dir>/test_predictions.pkl and
+    Evaluation and the object-size evaluation both need the same predictions. They are stored in <run_dir>/test_predictions.pkl and
     recomputed if the checkpoint or the test set changes.
     """
     import lightly_train

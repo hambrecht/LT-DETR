@@ -119,5 +119,6 @@ CONFIGS: dict[str, dict] = {
 }
 
 # Confidence threshold used for precision / recall / F1 (paper Section 3.2).
+# Tuned on Fold 3 in the paper, then kept fixed for all test folds.
 CONF_THRESHOLD = 0.65
 IOU_THRESHOLD = 0.5
